@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { motion, useMotionValue, useSpring } from 'framer-motion';
-import { ChevronDown } from 'lucide-react';
+import { ChevronDown, Star, MessageCircle } from 'lucide-react';
 
 export default function HeroSection() {
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -80,10 +80,10 @@ export default function HeroSection() {
         >
           <span className="h-[1px] w-12" style={{ backgroundColor: '#E5B80B' }} />
           <span
-            className="text-xs tracking-[0.35em] uppercase"
-            style={{ color: '#E5B80B', fontFamily: 'Inter, sans-serif' }}
+            className="text-xs tracking-[0.35em] uppercase font-bold px-3 py-1 rounded-full bg-red-500/20 text-red-400 border border-red-500/30"
+            style={{ fontFamily: 'Inter, sans-serif' }}
           >
-            Sop Duren Mat Jibrut · Ciputat
+            🔥 Batch Hari Ini Terbatas!
           </span>
           <span className="h-[1px] w-12" style={{ backgroundColor: '#E5B80B' }} />
         </motion.div>
@@ -96,7 +96,7 @@ export default function HeroSection() {
           className="font-display text-5xl md:text-7xl lg:text-8xl font-bold leading-[1.05] mb-6"
           style={{ color: '#FDFCFB' }}
         >
-          Mahakarya{' '}
+          Sensasi{' '}
           <em
             className="not-italic"
             style={{
@@ -106,24 +106,43 @@ export default function HeroSection() {
               backgroundClip: 'text',
             }}
           >
-            Rasa Durian.
+            Durian Premium
           </em>
+          <br />Tanpa Ribet.
         </motion.h1>
+
+        {/* Trust Indicator */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.8, duration: 0.8 }}
+          className="flex flex-col items-center justify-center gap-2 mb-8"
+        >
+          <div className="flex gap-1" style={{ color: '#E5B80B' }}>
+            <Star size={20} fill="currentColor" />
+            <Star size={20} fill="currentColor" />
+            <Star size={20} fill="currentColor" />
+            <Star size={20} fill="currentColor" />
+            <Star size={20} fill="currentColor" />
+          </div>
+          <p className="text-sm md:text-base font-medium" style={{ color: 'rgba(253,252,251,0.9)', fontFamily: 'Inter, sans-serif' }}>
+            Dipercaya 1.000+ Pelanggan di Jakarta & Tangsel (⭐ 4.8/5)
+          </p>
+        </motion.div>
 
         {/* Subheading */}
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.9, duration: 0.8 }}
-          className="text-base md:text-lg lg:text-xl tracking-wide max-w-2xl mx-auto mb-12 leading-relaxed"
+          className="text-base md:text-lg lg:text-xl tracking-wide max-w-2xl mx-auto mb-10 leading-relaxed"
           style={{
             color: 'rgba(253,252,251,0.75)',
             fontFamily: 'Inter, sans-serif',
             letterSpacing: '0.03em',
           }}
         >
-          Sop Duren Mat Jibrut Ciputat. Nikmati kelembutan pencuci mulut premium
-          di suasana yang santai dan trendi.
+          Nikmati kelembutan durian asli 100% tanpa pengawet. Pesan sekarang sebelum kehabisan stok hari ini!
         </motion.p>
 
         {/* CTA Buttons */}
@@ -133,58 +152,46 @@ export default function HeroSection() {
           transition={{ delay: 1.1, duration: 0.8 }}
           className="flex flex-col sm:flex-row items-center justify-center gap-4"
         >
-          {/* Primary CTA - Magnetic */}
-          <motion.button
-            ref={buttonRef}
-            onClick={(e) => { handleRipple(e); scrollToMenu(); }}
-            onMouseMove={handleMouseMove}
+          {/* Primary CTA - Magnetic WhatsApp */}
+          <motion.a
+            href="https://wa.me/6287776279772?text=Halo%20Sop%20Duren%20Mat%20Jibrut%2C%20saya%20ingin%20pesan%20sekarang."
+            target="_blank"
+            rel="noopener noreferrer"
+            ref={buttonRef as any}
+            onMouseMove={handleMouseMove as any}
             onMouseLeave={handleMouseLeave}
             style={{
               x: springX,
               y: springY,
-              backgroundColor: '#E5B80B',
-              color: '#1A1A1A',
+              backgroundColor: '#25D366', // WhatsApp Green
+              color: '#FDFCFB',
+              boxShadow: '0 8px 32px rgba(37,211,102,0.4)',
             }}
             whileHover={{ scale: 1.06 }}
             whileTap={{ scale: 0.97 }}
-            className="relative overflow-hidden px-10 py-4 rounded-full font-semibold text-base tracking-wide transition-colors duration-200"
-            aria-label="Lihat Menu"
+            className="relative overflow-hidden px-10 py-4 rounded-full font-bold text-base tracking-wide transition-all duration-300 flex items-center justify-center gap-3 w-full sm:w-auto"
+            aria-label="Pesan via WhatsApp"
           >
-            {ripples.map((r) => (
-              <span
-                key={r.id}
-                className="absolute rounded-full pointer-events-none"
-                style={{
-                  left: r.x - 50,
-                  top: r.y - 50,
-                  width: 100,
-                  height: 100,
-                  backgroundColor: 'rgba(255,255,255,0.3)',
-                  animation: 'ripple 0.7s ease-out forwards',
-                }}
-              />
-            ))}
+            <MessageCircle size={22} />
             <span className="relative z-10" style={{ fontFamily: 'Inter, sans-serif' }}>
-              ✦ Lihat Menu
+              Pesan via WhatsApp
             </span>
-          </motion.button>
+          </motion.a>
 
           {/* Secondary CTA */}
-          <motion.a
-            href="https://www.grab.com/id/"
-            target="_blank"
-            rel="noopener noreferrer"
+          <motion.button
+            onClick={scrollToMenu}
             whileHover={{ scale: 1.04, backgroundColor: 'rgba(253,252,251,0.12)' }}
             whileTap={{ scale: 0.97 }}
-            className="px-10 py-4 rounded-full text-base font-medium tracking-wide border transition-all duration-300"
+            className="px-10 py-4 rounded-full text-base font-semibold tracking-wide border transition-all duration-300 w-full sm:w-auto"
             style={{
               color: '#FDFCFB',
               borderColor: 'rgba(253,252,251,0.3)',
               fontFamily: 'Inter, sans-serif',
             }}
           >
-            Pesan Sekarang (GrabFood)
-          </motion.a>
+            Lihat Menu Kami
+          </motion.button>
         </motion.div>
       </div>
 

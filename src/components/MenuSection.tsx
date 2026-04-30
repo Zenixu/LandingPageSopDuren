@@ -1,6 +1,6 @@
 import { useState, useRef, useCallback } from 'react';
 import { motion, useInView, AnimatePresence } from 'framer-motion';
-import { X, ChevronLeft, ChevronRight, ZoomIn } from 'lucide-react';
+import { X, ChevronLeft, ChevronRight, ZoomIn, MessageCircle } from 'lucide-react';
 import menuData from '../../public/menu.json';
 
 type MenuItem = {
@@ -21,7 +21,7 @@ type Category = {
 
 // Group items by category from JSON
 const categories: Category[] = Object.values(
-  (menuData as MenuItem[]).reduce((acc: Record<string, Category>, item) => {
+  (menuData as MenuItem[]).reduce((acc: Record<string, Category>, item, index) => {
     const catId = item.category.toLowerCase().replace(/\s+/g, '-');
     if (!acc[catId]) {
       acc[catId] = {
@@ -30,11 +30,20 @@ const categories: Category[] = Object.values(
         items: [],
       };
     }
+    
+    // Assign specific badges for conversion
+    let dynamicBadge = item.badge;
+    if (!dynamicBadge) {
+      if (index === 0 || index === 2) dynamicBadge = '🔥 Best Seller';
+      else if (index === 1 || index === 4) dynamicBadge = '⭐ Favorit';
+      else if (item.price > 30000) dynamicBadge = 'Premium';
+    }
+
     // Add a default description if missing
     acc[catId].items.push({
       ...item,
       desc: item.desc || `Nikmati kelezatan ${item.name} premium dari Mat Jibrut Ciputat.`,
-      badge: item.badge || (item.price > 30000 ? 'Premium' : undefined)
+      badge: dynamicBadge
     });
     return acc;
   }, {})
@@ -232,11 +241,26 @@ export default function MenuSection() {
                     </span>
                   </div>
                   <p
-                    className="text-sm leading-relaxed"
+                    className="text-sm leading-relaxed mb-4"
                     style={{ color: 'rgba(26,26,26,0.55)', fontFamily: 'Inter, sans-serif' }}
                   >
                     {item.desc}
                   </p>
+                  
+                  <a
+                    href={`https://wa.me/6287776279772?text=Halo%20Sop%20Duren%20Mat%20Jibrut%2C%20saya%20ingin%20memesan%20${encodeURIComponent(item.name)}.`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(e) => e.stopPropagation()}
+                    className="flex items-center justify-center w-full py-2.5 rounded-xl font-semibold text-sm transition-all duration-200"
+                    style={{
+                      backgroundColor: '#25D366',
+                      color: '#FFFFFF',
+                      fontFamily: 'Inter, sans-serif',
+                    }}
+                  >
+                    Pesan via WhatsApp
+                  </a>
                 </div>
               </motion.div>
             ))}
@@ -295,15 +319,26 @@ export default function MenuSection() {
                 <p className="text-sm leading-relaxed mb-5" style={{ color: 'rgba(26,26,26,0.6)', fontFamily: 'Inter, sans-serif' }}>
                   {lightbox.item.desc}
                 </p>
-                <a
-                  href="https://www.grab.com/id/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-block px-7 py-3 rounded-full text-sm font-semibold transition-all duration-200 hover:opacity-90"
-                  style={{ backgroundColor: '#E5B80B', color: '#1A1A1A', fontFamily: 'Inter, sans-serif' }}
-                >
-                  Pesan via GrabFood →
-                </a>
+                <div className="flex flex-col sm:flex-row gap-3">
+                  <a
+                    href={`https://wa.me/6287776279772?text=Halo%20Sop%20Duren%20Mat%20Jibrut%2C%20saya%20ingin%20memesan%20${encodeURIComponent(lightbox.item.name)}.`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full text-sm font-bold transition-all duration-200 hover:opacity-90 w-full sm:w-auto"
+                    style={{ backgroundColor: '#25D366', color: '#FFFFFF', fontFamily: 'Inter, sans-serif' }}
+                  >
+                    <MessageCircle size={18} /> Pesan Cepat via WA
+                  </a>
+                  <a
+                    href="https://www.grab.com/id/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center px-7 py-3.5 rounded-full text-sm font-semibold transition-all duration-200 hover:opacity-90 w-full sm:w-auto"
+                    style={{ backgroundColor: 'rgba(26,26,26,0.06)', color: '#1A1A1A', fontFamily: 'Inter, sans-serif' }}
+                  >
+                    Atau via GrabFood
+                  </a>
+                </div>
               </div>
 
               {/* Close */}
