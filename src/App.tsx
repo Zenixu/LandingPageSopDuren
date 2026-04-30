@@ -13,6 +13,7 @@ import Footer from './components/Footer';
 import ScrollToTop from './components/ScrollToTop';
 import PromoBanner from './components/PromoBanner';
 import FloatingWhatsApp from './components/FloatingWhatsApp';
+import TestimonialSection from './components/TestimonialSection';
 
 export default function App() {
   const [loaded, setLoaded] = useState(false);
@@ -51,6 +52,9 @@ export default function App() {
 
               {/* D. About */}
               <AboutSection />
+
+              {/* D2. Testimonials */}
+              <TestimonialSection />
 
               {/* E. Features */}
               <FeaturesSection />

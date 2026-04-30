@@ -39,10 +39,10 @@ const categories: Category[] = Object.values(
       else if (item.price > 30000) dynamicBadge = 'Premium';
     }
 
-    // Add a default description if missing
+    // Add a persuasive default description if missing
     acc[catId].items.push({
       ...item,
-      desc: item.desc || `Nikmati kelezatan ${item.name} premium dari Mat Jibrut Ciputat.`,
+      desc: item.desc || `Sajian ${item.name} premium yang creamy, manisnya legit, dan full durian asli. Cocok buat naikin mood hari ini!`,
       badge: dynamicBadge
     });
     return acc;
@@ -252,14 +252,15 @@ export default function MenuSection() {
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={(e) => e.stopPropagation()}
-                    className="flex items-center justify-center w-full py-2.5 rounded-xl font-semibold text-sm transition-all duration-200"
+                    className="flex items-center justify-center gap-2 w-full py-3 rounded-xl font-bold text-sm transition-all duration-200 hover:scale-[1.02]"
                     style={{
                       backgroundColor: '#25D366',
                       color: '#FFFFFF',
                       fontFamily: 'Inter, sans-serif',
+                      boxShadow: '0 4px 12px rgba(37,211,102,0.2)'
                     }}
                   >
-                    Pesan via WhatsApp
+                    Pesan Sekarang via WA
                   </a>
                 </div>
               </motion.div>
@@ -324,10 +325,10 @@ export default function MenuSection() {
                     href={`https://wa.me/6287776279772?text=Halo%20Sop%20Duren%20Mat%20Jibrut%2C%20saya%20ingin%20memesan%20${encodeURIComponent(lightbox.item.name)}.`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full text-sm font-bold transition-all duration-200 hover:opacity-90 w-full sm:w-auto"
-                    style={{ backgroundColor: '#25D366', color: '#FFFFFF', fontFamily: 'Inter, sans-serif' }}
+                    className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full text-base font-bold transition-all duration-200 hover:scale-[1.02] w-full sm:w-auto shadow-lg"
+                    style={{ backgroundColor: '#25D366', color: '#FFFFFF', fontFamily: 'Inter, sans-serif', boxShadow: '0 4px 16px rgba(37,211,102,0.3)' }}
                   >
-                    <MessageCircle size={18} /> Pesan Cepat via WA
+                    <MessageCircle size={20} /> Pesan Sekarang via WA
                   </a>
                   <a
                     href="https://www.grab.com/id/"

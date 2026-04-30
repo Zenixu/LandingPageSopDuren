@@ -80,10 +80,10 @@ export default function HeroSection() {
         >
           <span className="h-[1px] w-12" style={{ backgroundColor: '#E5B80B' }} />
           <span
-            className="text-xs tracking-[0.35em] uppercase font-bold px-3 py-1 rounded-full bg-red-500/20 text-red-400 border border-red-500/30"
+            className="text-xs md:text-sm tracking-[0.2em] uppercase font-bold px-4 py-1.5 rounded-full bg-red-500/20 text-red-400 border border-red-500/30 shadow-sm"
             style={{ fontFamily: 'Inter, sans-serif' }}
           >
-            🔥 Batch Hari Ini Terbatas!
+            🔥 Promo Terbatas Hari Ini!
           </span>
           <span className="h-[1px] w-12" style={{ backgroundColor: '#E5B80B' }} />
         </motion.div>
@@ -96,9 +96,9 @@ export default function HeroSection() {
           className="font-display text-5xl md:text-7xl lg:text-8xl font-bold leading-[1.05] mb-6"
           style={{ color: '#FDFCFB' }}
         >
-          Sensasi{' '}
+          Sop Durian Premium No.1 di{' '}
           <em
-            className="not-italic"
+            className="not-italic block mt-2"
             style={{
               background: 'linear-gradient(135deg, #E5B80B 0%, #F2CE4A 50%, #B8920A 100%)',
               WebkitBackgroundClip: 'text',
@@ -106,9 +106,8 @@ export default function HeroSection() {
               backgroundClip: 'text',
             }}
           >
-            Durian Premium
+            Ciputat & Tangsel
           </em>
-          <br />Tanpa Ribet.
         </motion.h1>
 
         {/* Trust Indicator */}
@@ -116,17 +115,17 @@ export default function HeroSection() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.8, duration: 0.8 }}
-          className="flex flex-col items-center justify-center gap-2 mb-8"
+          className="flex flex-col items-center justify-center gap-2 mb-6"
         >
           <div className="flex gap-1" style={{ color: '#E5B80B' }}>
-            <Star size={20} fill="currentColor" />
-            <Star size={20} fill="currentColor" />
-            <Star size={20} fill="currentColor" />
-            <Star size={20} fill="currentColor" />
-            <Star size={20} fill="currentColor" />
+            <Star size={24} fill="currentColor" />
+            <Star size={24} fill="currentColor" />
+            <Star size={24} fill="currentColor" />
+            <Star size={24} fill="currentColor" />
+            <Star size={24} fill="currentColor" />
           </div>
-          <p className="text-sm md:text-base font-medium" style={{ color: 'rgba(253,252,251,0.9)', fontFamily: 'Inter, sans-serif' }}>
-            Dipercaya 1.000+ Pelanggan di Jakarta & Tangsel (⭐ 4.8/5)
+          <p className="text-base md:text-lg font-bold" style={{ color: '#FDFCFB', fontFamily: 'Inter, sans-serif' }}>
+            ⭐ 4.8 dari 200+ pelanggan | Sudah Terjual 5000+ Porsi
           </p>
         </motion.div>
 
@@ -135,14 +134,13 @@ export default function HeroSection() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.9, duration: 0.8 }}
-          className="text-base md:text-lg lg:text-xl tracking-wide max-w-2xl mx-auto mb-10 leading-relaxed"
+          className="text-lg md:text-xl tracking-wide max-w-2xl mx-auto mb-10 leading-relaxed font-medium"
           style={{
-            color: 'rgba(253,252,251,0.75)',
+            color: 'rgba(253,252,251,0.9)',
             fontFamily: 'Inter, sans-serif',
-            letterSpacing: '0.03em',
           }}
         >
-          Nikmati kelembutan durian asli 100% tanpa pengawet. Pesan sekarang sebelum kehabisan stok hari ini!
+          Creamy, Asli, Tanpa Ribet. Durian asli Medan, tanpa pengawet. Order sekarang, siap dinikmati dalam 15 menit!
         </motion.p>
 
         {/* CTA Buttons */}
@@ -169,12 +167,12 @@ export default function HeroSection() {
             }}
             whileHover={{ scale: 1.06 }}
             whileTap={{ scale: 0.97 }}
-            className="relative overflow-hidden px-10 py-4 rounded-full font-bold text-base tracking-wide transition-all duration-300 flex items-center justify-center gap-3 w-full sm:w-auto"
-            aria-label="Pesan via WhatsApp"
+            className="relative overflow-hidden px-8 py-5 rounded-full font-bold text-lg md:text-xl tracking-wide transition-all duration-300 flex items-center justify-center gap-3 w-full sm:w-auto"
+            aria-label="Pesan Sekarang via WhatsApp"
           >
-            <MessageCircle size={22} />
+            <MessageCircle size={26} />
             <span className="relative z-10" style={{ fontFamily: 'Inter, sans-serif' }}>
-              Pesan via WhatsApp
+              Pesan Sekarang via WhatsApp <span className="text-sm block font-normal opacity-90">(Respon Cepat ⚡)</span>
             </span>
           </motion.a>
 
@@ -183,14 +181,14 @@ export default function HeroSection() {
             onClick={scrollToMenu}
             whileHover={{ scale: 1.04, backgroundColor: 'rgba(253,252,251,0.12)' }}
             whileTap={{ scale: 0.97 }}
-            className="px-10 py-4 rounded-full text-base font-semibold tracking-wide border transition-all duration-300 w-full sm:w-auto"
+            className="px-8 py-5 rounded-full text-lg font-semibold tracking-wide border transition-all duration-300 w-full sm:w-auto"
             style={{
               color: '#FDFCFB',
               borderColor: 'rgba(253,252,251,0.3)',
               fontFamily: 'Inter, sans-serif',
             }}
           >
-            Lihat Menu Kami
+            Lihat Menu & Harga
           </motion.button>
         </motion.div>
       </div>

@@ -87,10 +87,10 @@ export default function AboutSection() {
           <div>
             <FadeInUp delay={0.1}>
               <h2
-                className="font-display text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.1] mb-8"
+                className="font-display text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.1] mb-6"
                 style={{ color: '#1A1A1A' }}
               >
-                Lebih dari Sekadar{' '}
+                Durian Asli Medan,{' '}
                 <em
                   className="not-italic"
                   style={{
@@ -100,32 +100,23 @@ export default function AboutSection() {
                     backgroundClip: 'text',
                   }}
                 >
-                  Pencuci Mulut.
+                  Tanpa Pengawet.
                 </em>
               </h2>
             </FadeInUp>
 
             <FadeInUp delay={0.2}>
               <p
-                className="text-base md:text-lg leading-relaxed mb-6"
-                style={{ color: 'rgba(26,26,26,0.65)', fontFamily: 'Inter, sans-serif' }}
+                className="text-lg md:text-xl font-medium mb-4"
+                style={{ color: '#1A1A1A', fontFamily: 'Inter, sans-serif' }}
               >
-                Di Sop Duren Mat Jibrut, kami percaya bahwa makanan terbaik lahir dari
-                ketulusan. Setiap mangkuk Sop Duren kami adalah perpaduan harmonis antara
-                durian pilihan berkualitas premium dengan kuah santan yang kaya dan lembut —
-                diracik dengan resep yang telah teruji dan dicintai pelanggan setia kami.
+                Pilihan Favorit Warga Tangerang Selatan
               </p>
-            </FadeInUp>
-
-            <FadeInUp delay={0.3}>
               <p
-                className="text-base md:text-lg leading-relaxed mb-10"
-                style={{ color: 'rgba(26,26,26,0.65)', fontFamily: 'Inter, sans-serif' }}
+                className="text-base md:text-lg leading-relaxed mb-8"
+                style={{ color: 'rgba(26,26,26,0.7)', fontFamily: 'Inter, sans-serif' }}
               >
-                Berlokasi di jantung Ciputat, kami hadir sebagai ruang ketiga yang nyaman —
-                bukan sekadar tempat makan, melainkan ruang komunal di mana kenangan indah
-                tercipta bersama orang-orang yang Anda sayangi, atau bahkan dalam kesendirian
-                yang bermakna.
+                Berlokasi strategis di Ciputat (Dekat dari BSD & Bintaro), Mat Jibrut menyajikan Sop Duren dengan resep rahasia yang legit dan creamy. Kami hanya menggunakan durian pilihan kualitas terbaik untuk menjamin rasa yang selalu konsisten.
               </p>
             </FadeInUp>
 
@@ -133,9 +124,9 @@ export default function AboutSection() {
             <FadeInUp delay={0.35}>
               <div className="grid grid-cols-3 gap-6 mb-10">
                 {[
-                  { value: '10+', label: 'Varian Menu' },
-                  { value: '⭐ 4.8', label: 'Rating Pelanggan' },
-                  { value: 'Buka', label: 'Hingga Dini Hari' },
+                  { value: '5000+', label: 'Porsi Terjual' },
+                  { value: '⭐ 4.8', label: 'Rating Google' },
+                  { value: '100%', label: 'Durian Asli' },
                 ].map((stat) => (
                   <div key={stat.label} className="text-center">
                     <div
